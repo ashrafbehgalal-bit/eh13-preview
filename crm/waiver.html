@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#120b09">
+  <title>Escape Hub 13 · إقرار اللاعب</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="crm.css">
+  <style>
+    .w { width: min(100%, 520px); margin-inline: auto; padding: 24px 16px calc(32px + env(safe-area-inset-bottom)); display: grid; gap: 18px; }
+    .w__brand { color: var(--muted); font-size: 0.8125rem; letter-spacing: 0.08em; direction: ltr; text-align: right; }
+    .w h1, .w h2 { font: 700 2rem/1.3 var(--font-display); }
+    .w__trip { padding: 14px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--rule); }
+    .w fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+    .w legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+    .w .input { width: 100%; font-size: 1rem; }
+    .w .check { min-height: 44px; }
+    .w__terms { display: grid; gap: 10px; padding: 14px; border-radius: 12px; background: var(--well); border: 1px solid var(--rule-2); overflow-wrap: anywhere; }
+    .w__terms ul { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 10px; }
+    .w .w__rules-head { font-size: 1.25rem; margin: 0; }
+    .w__rules { display: grid; gap: 10px; }
+    .w__rules h3 { font-size: 1rem; margin: 0 0 6px; }
+    .w__privacy {color: var(--ink-2); white-space: pre-line; overflow-wrap: anywhere; }
+    .w__q { display: grid; gap: 6px; min-width: 0; }
+    .w .w__q > .check { min-height: 52px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--rule-2); background: var(--surface); }
+    .w .check input { width: 24px; height: 24px; margin: 0; }
+    .w__choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; }
+    .w__choices label { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 8px; border-radius: 12px; border: 1px solid var(--rule-2); background: var(--surface); font-size: 1.0625rem; cursor: pointer; }
+    .w__choices input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); flex: none; }
+    .w__choices label:has(input:checked) { border-color: var(--ink); background: var(--raise); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+    .w__error { color: var(--bad); font-weight: 600; }
+    .w__error:empty { display: none; }
+    .w [aria-invalid="true"] { outline: 2px solid var(--bad); outline-offset: 2px; }
+    .w__day { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+    .w__day > p { grid-column: 1 / -1; }
+    .w__day > p:first-child { font-size: 0.875rem; color: var(--ink-2); }
+  </style>
+</head>
+<body class="is-player" data-api="">
+  <div class="backdrop" aria-hidden="true"><div class="backdrop__photo"></div><div class="backdrop__veil"></div><div class="backdrop__glow"></div><div class="backdrop__grain"></div></div>
+  <main class="w">
+    <p class="w__brand">Escape Hub 13</p>
+    <h1>إقرار اللاعب</h1>
+    <p class="note" data-demo hidden>صفحة تجريبية. البيانات اللي بتكتبها مش بتتحفظ.</p>
+    <section class="w__trip" data-trip hidden aria-label="ميعاد الفريق">
+      <b data-house></b>
+      <p class="muted" data-start></p>
+      <p class="muted" data-capacity></p>
+    </section>
+    <p data-status role="status"></p>
+    <button class="btn btn--ghost" type="button" data-retry-preview hidden>جرّب تاني</button>
+    <noscript>شغّل JavaScript عشان تفتح الإقرار.</noscript>
+
+    <form class="stack" data-form autocomplete="off" novalidate hidden>
+      <fieldset class="stack" data-fields>
+        <legend>بيانات اللاعب</legend>
+        <div class="w__q" data-q><label class="field"><span>الاسم</span><input class="input" name="name" dir="auto" minlength="2" required></label></div>
+        <div class="w__q" data-q><label class="field"><span>سنة الميلاد</span><input class="input ltr" name="birthYear" type="text" inputmode="numeric" maxlength="4" placeholder="2000" required aria-describedby="min-age"></label>
+          <p class="note" id="min-age"></p></div>
+        <div class="w__day" role="group" aria-labelledby="day-label" data-q>
+          <p id="day-label">يوم وشهر الميلاد (اختياري)</p>
+          <label class="field"><span>اليوم</span><select class="input" name="birthDay"><option value="">—</option></select></label>
+          <label class="field"><span>الشهر</span><select class="input" name="birthMonth"><option value="">—</option></select></label>
+        </div>
+        <div class="w__q" data-q><label class="field"><span>رقم الواتساب <small data-phone-optional hidden>(اختياري)</small></span><input class="input ltr" name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="01xxxxxxxxx"></label></div>
+      </fieldset>
+
+      <fieldset class="stack" data-fields>
+        <legend>الإقرار</legend>
+        <div class="w__terms"><p data-intro></p><ul data-clauses></ul></div>
+        <div class="w__terms"><h2 class="w__rules-head">قائمة المحظورات</h2><div class="w__rules" data-rules></div></div>
+        <div class="w__q" data-q><label class="check"><input type="checkbox" name="safety" required><span>قريت الإقرار وقائمة المحظورات وموافق عليهم</span></label></div>
+      </fieldset>
+
+      <fieldset class="w__q" data-fields data-q>
+        <legend>مستوى الرعب</legend>
+        <div class="w__choices">
+          <label><input type="radio" name="fearLevel" value="easy" required><span>سهل</span></label>
+          <label><input type="radio" name="fearLevel" value="medium"><span>متوسط</span></label>
+          <label><input type="radio" name="fearLevel" value="hard"><span>صعب</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="w__q" data-fields data-q>
+        <legend>اللمس من الممثلين <bdi dir="ltr">(physical touch)</bdi></legend>
+        <div class="w__choices">
+          <label><input type="radio" name="touch" value="yes" required><span>نعم</span></label>
+          <label><input type="radio" name="touch" value="no"><span>لا</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="stack" data-fields>
+        <legend>الخصوصية</legend>
+        <p class="w__privacy" data-privacy></p>
+        <div class="w__q" data-q><label class="check"><input type="checkbox" name="privacy" required><span>قريت الكلام اللي فوق عن بياناتي وموافق عليه</span></label></div>
+        <p class="note"><a href="../terms.html" target="_blank" rel="noopener">شروط الحجز</a> و<a href="../privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a></p>
+      </fieldset>
+
+      <fieldset class="stack" data-fields>
+        <legend>موافقات اختيارية</legend>
+        <div class="w__q" data-q><label class="check"><input type="checkbox" name="filming"><span>موافق على التصوير ونشر صورتي أو الفيديو على صفحات المكان.</span></label></div>
+        <div class="w__q" data-q><label class="check"><input type="checkbox" name="marketing" aria-describedby="marketing-note"><span>موافق إن المكان يبعتلي عروض على الواتساب.</span></label></div>
+        <p class="note" id="marketing-note" hidden>العروض متاحة من سن 18 سنة.</p>
+      </fieldset>
+
+      <div class="w__q" data-q><label class="field"><span>التوقيع (اكتب اسمك)</span><input class="input" name="signature" dir="auto" required></label></div>
+      <fieldset class="stack" data-fields data-guardian hidden>
+        <legend>ولي الأمر (للي تحت 18)</legend>
+        <p class="note">اللي تحت 18 لازم ولي أمره يقرا الكلام اللي فوق ويوافق ويوقّع بنفسه.</p>
+        <div class="w__q" data-q><label class="field"><span>اسم ولي الأمر</span><input class="input" name="guardian" dir="auto" disabled></label></div>
+        <div class="w__q" data-q><label class="field"><span>توقيع ولي الأمر (يكتب اسمه)</span><input class="input" name="guardianSignature" dir="auto" disabled></label></div>
+        <div class="w__q" data-q><label class="check"><input type="checkbox" name="guardianAgrees" disabled><span>أنا ولي أمره، وقريت الكلام اللي فوق، وموافق إنه يشارك.</span></label></div>
+      </fieldset>
+      <p class="w__error" id="form-error" data-error role="alert"></p>
+      <button class="btn" type="submit" data-submit>وقّع الإقرار</button>
+    </form>
+
+    <section class="stack" data-done hidden>
+      <h2 tabindex="-1" data-done-title>تم توقيع الإقرار</h2>
+      <p data-done-message></p>
+      <button class="btn" type="button" data-next>لاعب تاني</button>
+    </section>
+  </main>
+
+  <script src="demo.js"></script>
+  <script src="backdrop.js"></script>
+  <script src="sign.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+/* Hallmark · the two pages of words, terms.html and privacy.html: one quiet column in the brand's own look.
+   Linked after tokens.css, base.css and styles.css, and only by those two, so the main page carries none of it. */
+.legal .nav { position: static; }
+.legal .nav__in { flex-wrap: wrap; }
+.legal__page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); max-inline-size: 33rem; margin-inline: auto; padding-block: var(--space-2xl) 0; overflow-wrap: break-word; }
+.legal__page h1 { font-size: var(--text-display-s); line-height: 1.2; }
+.legal__page h2 { font-size: var(--text-xl); line-height: 1.35; }
+.legal__page section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+.legal__page ul { display: grid; gap: var(--space-xs); margin: 0; padding-inline-start: 1.2em; }
+.legal__page strong { font-weight: 500; }
+.legal__page li, .legal__page section p, .legal__page h1 + p + p { color: var(--color-ink-2); }
+.legal__page li strong, .legal__page p strong { color: var(--color-ink); }
+.legal__date { margin-block-start: calc(var(--space-md) * -1); font-size: var(--text-sm); color: var(--color-muted); }
+.legal__parts { padding-block: var(--space-sm); border-block: var(--rule-hair) solid var(--color-rule); }
+.legal__parts ul { gap: 0; padding: 0; list-style: none; }
+.legal__parts a { display: inline-flex; align-items: center; min-block-size: 44px; text-decoration: none; }
+.legal__parts a:hover, .legal__other a:hover { text-decoration: underline; }
+.legal__reach { padding-block-start: var(--space-xl); border-block-start: var(--rule-hair) solid var(--color-rule); }
+.legal__reach .btn { max-inline-size: 100%; white-space: normal; text-align: center; }
+.legal__other a { display: inline-flex; align-items: center; min-block-size: 44px; }
+.legal .footer { padding-block-end: var(--space-xl); }
+.legal .footer__mark { overflow-wrap: break-word; }
+.legal__page a[href^="tel:"] { white-space: nowrap; }
